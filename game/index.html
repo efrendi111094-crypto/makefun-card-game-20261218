@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emberfall Duels — elemental card battler</title>
+<link rel="stylesheet" href="css/table.css">
+<link rel="stylesheet" href="css/cards.css">
+<link rel="stylesheet" href="css/screens.css">
+</head>
+<body>
+<div id="stage">
+  <div id="felt-glow"></div>
+  <div id="embers" aria-hidden="true"></div>
+
+  <!-- ============ TITLE SCREEN ============ -->
+  <section id="screen-title" class="screen">
+    <header class="title-head">
+      <div class="title-kicker">▲ EMBER &nbsp;● TIDE &nbsp;◆ GROVE &nbsp;✦ STORM</div>
+      <h1 class="game-logo">EMBERFALL<span>DUELS</span></h1>
+      <p class="title-tag">An elemental card battler — 48 cards · 4 suits · 8 rivals · 3 modes.
+        Out-play a rival whose next move you can read, then counter it.</p>
+    </header>
+    <div class="title-columns">
+      <div class="title-panel" id="champion-panel">
+        <h2>Choose your champion</h2>
+        <div id="champion-row"></div>
+        <p id="champion-power" class="panel-note"></p>
+      </div>
+      <div class="title-panel" id="mode-panel">
+        <h2>Pick a mode</h2>
+        <button class="mode-btn" id="btn-campaign">⚔ CAMPAIGN<small>Climb 8 rivals, unlock a card from each</small></button>
+        <button class="mode-btn" id="btn-quick">🎲 QUICK DUEL<small>One duel against a random rival</small></button>
+        <button class="mode-btn" id="btn-draft">🃏 ARENA DRAFT<small>Draft 12 cards, then duel with your picks</small></button>
+        <button class="mode-btn ghost" id="btn-howto">📖 HOW TO PLAY<small>Suits, keywords and the intent banner</small></button>
+      </div>
+      <div class="title-panel" id="rival-panel">
+        <h2>The rival ladder</h2>
+        <ol id="rival-ladder"></ol>
+        <p class="panel-note" id="ladder-progress"></p>
+      </div>
+    </div>
+    <div id="title-gallery" aria-label="Featured cards"></div>
+    <footer class="title-foot">Keyboard: 1–7 play a card · Space end turn · H hero power · Esc cancel &nbsp;|&nbsp; Mouse: click a card, then click its target</footer>
+  </section>
+
+  <!-- ============ HOW TO PLAY ============ -->
+  <section id="screen-howto" class="screen hidden">
+    <div class="sheet">
+      <h2>How to play Emberfall Duels</h2>
+      <div class="howto-grid">
+        <div><h3>Goal</h3><p>Drop the rival hero from their life total to <b>0</b> before they do it to you. You start at 30 life, draw 4 cards, and gain one mana crystal each turn (up to 10).</p></div>
+        <div><h3>Suits beat suits</h3><p><span class="suit-ember">▲ Ember</span> scorches <span class="suit-grove">◆ Grove</span>, Grove roots <span class="suit-storm">✦ Storm</span>, Storm shatters <span class="suit-tide">● Tide</span>, Tide douses Ember. A winning suit deals <b>+1 damage</b> in combat.</p></div>
+        <div><h3>Read the intent</h3><p>The banner above the rival always shows their plan: <i>“will play 2 cards · attacks your hero”</i>. Guard up, freeze their biggest creature, or race them — the counter is yours.</p></div>
+        <div><h3>Keywords</h3><p><b>Guard</b> must be attacked first. <b>Swift</b> attacks the turn it lands. <b>Venom</b> poisons for 2 a turn. <b>Thorns</b> bites attackers. <b>Siphon</b> heals its hero. <b>Frozen</b> skips an attack.</p></div>
+        <div><h3>Combos</h3><p>Rally before attacking, freeze a Guard then slip past it, siphon while venom ticks, draft cheap Swift cards to steal tempo. Every hand has two good lines — pick the better one.</p></div>
+        <div><h3>Fatigue</h3><p>Run out of deck and each draw burns you for 1, then 2, then 3… Close the duel before your own deck closes you.</p></div>
+      </div>
+      <button class="big-btn" id="btn-howto-back">← Back to the table</button>
+    </div>
+  </section>
+
+  <!-- ============ DRAFT ============ -->
+  <section id="screen-draft" class="screen hidden">
+    <header class="draft-head">
+      <h2>Arena Draft</h2>
+      <p id="draft-status">Pick 1 of 3 — build a 12-card deck</p>
+      <div id="draft-pips"></div>
+    </header>
+    <div id="draft-choices"></div>
+    <div class="draft-foot">
+      <div id="draft-deck-strip"></div>
+      <button class="big-btn hidden" id="btn-draft-duel">⚔ Duel with this deck</button>
+    </div>
+  </section>
+
+  <!-- ============ BATTLE ============ -->
+  <section id="screen-battle" class="screen hidden">
+    <aside id="battle-rail">
+      <div class="rail-box" id="rail-mode"></div>
+      <div class="rail-box">
+        <h3>Battle log</h3>
+        <ol id="battle-log"></ol>
+      </div>
+      <div class="rail-box" id="rail-legend">
+        <h3>Suit wheel</h3>
+        <p><span class="suit-ember">▲ Ember</span> &gt; <span class="suit-grove">◆ Grove</span> &gt; <span class="suit-storm">✦ Storm</span> &gt; <span class="suit-tide">● Tide</span> &gt; <span class="suit-ember">▲ Ember</span></p>
+        <p class="panel-note">Winning suit: +1 combat damage.</p>
+      </div>
+      <button class="rail-btn" id="btn-concede">🏳 Concede</button>
+      <button class="rail-btn" id="btn-sound">🔊 Sound on</button>
+    </aside>
+
+    <div id="table">
+      <div id="intent-banner"></div>
+      <div class="hero-row" id="rival-row">
+        <div class="hero-portrait" id="rival-portrait"></div>
+        <div class="hero-meta">
+          <div class="hero-name" id="rival-name"></div>
+          <div class="hero-sub" id="rival-sub"></div>
+          <div class="life-bar"><div class="life-fill rival" id="rival-life-fill"></div><span id="rival-life-text"></span></div>
+        </div>
+        <div class="hero-stats" id="rival-stats"></div>
+        <div id="rival-hand" aria-label="Rival hand"></div>
+      </div>
+      <div class="board-row" id="rival-board"></div>
+      <div id="table-divider"><span id="turn-banner">Your turn</span></div>
+      <div class="board-row" id="player-board"></div>
+      <div class="hero-row" id="player-row">
+        <div class="hero-portrait" id="player-portrait"></div>
+        <div class="hero-meta">
+          <div class="hero-name" id="player-name"></div>
+          <div class="hero-sub" id="player-sub"></div>
+          <div class="life-bar"><div class="life-fill player" id="player-life-fill"></div><span id="player-life-text"></span></div>
+        </div>
+        <div class="hero-stats" id="player-stats"></div>
+        <button id="hero-power-btn"></button>
+        <button id="end-turn-btn">END TURN ▸</button>
+      </div>
+      <div id="hint-line"></div>
+      <div id="player-hand" aria-label="Your hand"></div>
+    </div>
+    <div id="fx-layer" aria-hidden="true"></div>
+  </section>
+
+  <!-- ============ END SCREENS ============ -->
+  <section id="screen-end" class="screen hidden">
+    <div id="end-card">
+      <div id="end-emblem"></div>
+      <h2 id="end-title">VICTORY</h2>
+      <p id="end-line"></p>
+      <div id="end-stats"></div>
+      <div id="end-reward"></div>
+      <div class="end-buttons">
+        <button class="big-btn" id="btn-end-next">Next rival ▸</button>
+        <button class="big-btn ghost" id="btn-end-rematch">↻ Rematch</button>
+        <button class="big-btn ghost" id="btn-end-title">Title screen</button>
+      </div>
+    </div>
+  </section>
+</div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

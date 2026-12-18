@@ -1,0 +1,117 @@
+/* Emberfall Duels — card faces, hand fan and board creatures */
+.card {
+  position: relative; width: 128px; height: 178px; border-radius: 13px; flex: none;
+  border: 3px solid #2b1c0e; color: #241708; overflow: hidden; text-align: left;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, .6); transition: transform .16s ease, box-shadow .16s ease;
+  background: linear-gradient(180deg, #fdf3d8, #eed9a8);
+}
+.card .card-art {
+  height: 74px; display: grid; place-items: center; font-size: 47px; position: relative;
+  text-shadow: 0 3px 8px rgba(0, 0, 0, .45);
+}
+.card .card-art::after {
+  content: ""; position: absolute; inset: auto 0 0 0; height: 22px;
+  background: linear-gradient(180deg, transparent, rgba(253, 243, 216, .95));
+}
+.card.suit-ember .card-art { background: radial-gradient(circle at 50% 78%, #ffd23e, #ff7a33 52%, #8f2d12); }
+.card.suit-tide .card-art { background: radial-gradient(circle at 50% 78%, #bdefff, #38b6e8 52%, #124a73); }
+.card.suit-grove .card-art { background: radial-gradient(circle at 50% 78%, #d8ffb0, #58c96b 52%, #1c5a2c); }
+.card.suit-storm .card-art { background: radial-gradient(circle at 50% 78%, #f3d9ff, #b07fe8 52%, #45206e); }
+.card .cost-gem {
+  position: absolute; top: 5px; left: 5px; width: 31px; height: 31px; border-radius: 50%; z-index: 2;
+  background: radial-gradient(circle at 35% 30%, #cdefff, #2b8fd9 60%, #155a8f); color: #fff;
+  display: grid; place-items: center; font-size: 18px; font-weight: 900; border: 2px solid #eaf7ff;
+  text-shadow: 0 1px 3px #000;
+}
+.card .suit-mark {
+  position: absolute; top: 6px; right: 7px; z-index: 2; font-size: 19px; font-weight: 900;
+  width: 27px; height: 27px; border-radius: 8px; display: grid; place-items: center; color: #fff;
+  text-shadow: 0 1px 3px rgba(0,0,0,.6); border: 1.5px solid rgba(255,255,255,.75);
+}
+.card.suit-ember .suit-mark { background: #e85d1c; }
+.card.suit-tide .suit-mark { background: #1d86bd; }
+.card.suit-grove .suit-mark { background: #2f9e4f; }
+.card.suit-storm .suit-mark { background: #8a55c9; }
+.card .card-name {
+  font-size: 13.5px; font-weight: 900; line-height: 1.12; padding: 1px 7px 0; min-height: 31px;
+  letter-spacing: .01em;
+}
+.card .card-kind { font-size: 10px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; padding: 0 7px; color: #7a5a22; }
+.card .card-text { font-size: 11.5px; line-height: 1.28; padding: 3px 7px 34px; color: #4a3410; }
+.card .card-text b { color: #8f2d12; }
+.card .stat-orb {
+  position: absolute; bottom: 5px; width: 32px; height: 32px; border-radius: 50%; z-index: 2;
+  display: grid; place-items: center; font-size: 18px; font-weight: 900; color: #fff;
+  text-shadow: 0 1px 3px #000; border: 2px solid rgba(255, 255, 255, .85);
+}
+.card .atk-orb { left: 5px; background: radial-gradient(circle at 35% 30%, #ffb199, #d94f2b 62%, #8f2d12); }
+.card .hp-orb { right: 5px; background: radial-gradient(circle at 35% 30%, #ffb3c2, #d92b4f 62%, #7d1230); }
+.card .hp-orb.wounded { background: radial-gradient(circle at 35% 30%, #ffe08a, #e08f1d 62%, #8a5a10); }
+.card.rarity-rare { border-color: #2b6fd9; box-shadow: 0 0 0 2px #9fc6ff, 0 6px 16px rgba(0,0,0,.6); }
+.card.rarity-epic { border-color: #8a55c9; box-shadow: 0 0 0 2px #d9b3ff, 0 0 18px rgba(176, 127, 232, .65), 0 6px 16px rgba(0,0,0,.6); }
+.card.rarity-legend { border-color: var(--gold); box-shadow: 0 0 0 2px #ffe2a0, 0 0 24px rgba(242, 181, 68, .8), 0 6px 16px rgba(0,0,0,.6); }
+.card .rarity-pip { position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%); font-size: 11px; letter-spacing: 2px; color: #b97a1e; }
+
+/* hand fan */
+#player-hand .card { width: 121px; height: 166px; margin: 0 -12px; transform-origin: 50% 120%; cursor: pointer; }
+#player-hand .card.playable { box-shadow: 0 0 0 3px #6fe38b, 0 0 20px rgba(111, 227, 139, .75), 0 8px 18px rgba(0,0,0,.6); }
+#player-hand .card.unplayable { filter: saturate(.45) brightness(.78); }
+#player-hand .card:hover { transform: translateY(-34px) rotate(0deg) scale(1.14) !important; z-index: 12; }
+#player-hand .card.selected {
+  transform: translateY(-44px) rotate(0deg) scale(1.16) !important; z-index: 13;
+  box-shadow: 0 0 0 4px var(--gold), 0 0 30px rgba(242, 181, 68, .95), 0 12px 24px rgba(0,0,0,.65);
+}
+#player-hand .card .key-hint {
+  position: absolute; top: 40px; left: 6px; z-index: 3; background: rgba(0,0,0,.72); color: #ffe9b0;
+  border-radius: 5px; font-size: 11px; font-weight: 800; padding: 1px 6px;
+}
+
+/* board creatures: same face, slightly smaller, state rings */
+.board-row .card { width: 112px; height: 150px; }
+.board-row .card .card-art { height: 56px; font-size: 38px; }
+.board-row .card .card-name { font-size: 12px; min-height: 27px; }
+.board-row .card .card-text { font-size: 10px; line-height: 1.22; }
+.board-row .card .cost-gem { display: none; }
+.board-row .card.ready { box-shadow: 0 0 0 3px #6fe38b, 0 0 20px rgba(111, 227, 139, .8), 0 6px 16px rgba(0,0,0,.6); cursor: pointer; }
+.board-row .card.spent { filter: saturate(.5) brightness(.8); transform: rotate(-2deg); }
+.board-row .card.attacker-picked {
+  box-shadow: 0 0 0 4px var(--gold), 0 0 30px rgba(242, 181, 68, .95); transform: translateY(-12px) scale(1.07);
+}
+.board-row .card.targetable {
+  box-shadow: 0 0 0 4px var(--danger), 0 0 26px rgba(255, 82, 82, .85); cursor: crosshair;
+  animation: pulse-target .8s ease-in-out infinite alternate;
+}
+.board-row .card.guard::before {
+  content: "🛡 GUARD"; position: absolute; top: 34px; left: 50%; transform: translateX(-50%); z-index: 3;
+  background: #22395e; color: #d9ecff; font-size: 10px; font-weight: 900; letter-spacing: .08em;
+  padding: 2px 8px; border-radius: 999px; border: 1px solid #7fb6e8; white-space: nowrap;
+}
+.board-row .card.frozen::after {
+  content: "❄ FROZEN"; position: absolute; inset: 0; z-index: 4; display: grid; place-items: center;
+  background: rgba(150, 220, 255, .38); color: #eaf7ff; font-weight: 900; font-size: 15px;
+  letter-spacing: .1em; text-shadow: 0 2px 6px #155a8f; border-radius: 10px;
+}
+.board-row .card.venomed .card-art::before {
+  content: "☠"; position: absolute; top: 2px; left: 50%; transform: translateX(-50%); z-index: 3;
+  font-size: 19px; color: #b6ff5e; text-shadow: 0 1px 4px #000;
+}
+.card.dealt { animation: card-deal .45s cubic-bezier(.2, 1.4, .4, 1) both; }
+@keyframes card-deal {
+  from { transform: translateY(-46px) rotate(-7deg) scale(.7); opacity: 0; }
+  to { opacity: 1; }
+}
+.card.landed { animation: card-land .4s cubic-bezier(.2, 1.6, .4, 1) both; }
+@keyframes card-land {
+  from { transform: translateY(-70px) scale(1.22); opacity: 0; }
+  to { transform: translateY(0) scale(1); opacity: 1; }
+}
+.card.lunging { animation: card-lunge .38s ease-in-out; z-index: 9; }
+@keyframes card-lunge {
+  0% { transform: translateY(0) scale(1); }
+  45% { transform: translateY(var(--lunge, -34px)) scale(1.13) rotate(-2deg); }
+  100% { transform: translateY(0) scale(1); }
+}
+.card.dying { animation: card-die .45s ease-in forwards; }
+@keyframes card-die {
+  to { transform: translateY(16px) rotate(9deg) scale(.72); opacity: 0; filter: grayscale(1); }
+}
